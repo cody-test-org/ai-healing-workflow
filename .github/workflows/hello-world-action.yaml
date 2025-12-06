@@ -1,0 +1,17 @@
+name: Workflow File
+
+on: 
+  workflow_dispatch:
+
+jobs:
+  hello_world:
+    name: hello world
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v4
+      
+      - name: hello world action
+        uses: cody-test-org/hello-world-action@v3
+        with:
+          message: "Hello from another repository"
