@@ -37,7 +37,7 @@ jobs:
         enable-github-mcp: true
         token: ${{ secrets.GITHUB_TOKEN }}
         github-mcp-token: ${{ secrets.AUTO_REMEDIATION_PAT }}
-        max-tokens: 20000
+        max-tokens: 4000
         input: |
           repo: ${{ github.event.repository.name }}
           owner: ${{ github.event.repository.owner.login }}
