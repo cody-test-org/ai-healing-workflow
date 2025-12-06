@@ -31,13 +31,13 @@ jobs:
 
     - name: Analyze build failure
       id: analyze
-      uses: actions/ai-inference@v2
+      uses: actions/ai-inference@v1
       with:
         prompt-file: '.github/prompts/failed-run-analyze.prompt.yml'
         enable-github-mcp: true
         token: ${{ secrets.GITHUB_TOKEN }}
         github-mcp-token: ${{ secrets.AUTO_REMEDIATION_PAT }}
-        max-tokens: 10000
+        max-tokens: 20000
         input: |
           repo: ${{ github.event.repository.name }}
           owner: ${{ github.event.repository.owner.login }}
