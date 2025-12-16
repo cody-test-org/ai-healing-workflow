@@ -3,6 +3,13 @@ name: Workflow File
 on: 
   workflow_dispatch:
 
+permissions:
+  contents: read
+  actions: write
+  issues: write
+  pull-requests: read
+  models: read
+
 jobs:
   hello_world:
     name: hello world
