@@ -42,8 +42,8 @@ jobs:
       with:
         prompt-file: '.github/prompts/failed-run-analyze.prompt.yml'
         enable-github-mcp: true
-        #token: ${{ secrets.GITHUB_TOKEN }}
-        token: ${{ steps.app-token.outputs.token }}
+        token: ${{ secrets.GITHUB_TOKEN }}
+        #token: ${{ steps.app-token.outputs.token }}
         github-mcp-token: ${{ secrets.AUTO_REMEDIATION_PAT }}
         github-mcp-toolsets: 'repos,issues,pull_requests,actions,code_security,get_job_logs,context,users'
         max-tokens: 10000
