@@ -4,8 +4,7 @@ import sys
 import os
 
 # Make an HTTP GET request to the cat-fact API
-#cat_url = "https://www.catfacts.net/api/"
-cat_url = "https://www.catfacts.net/broken_link"
+cat_url = "https://cat-fact.herokuapp.com/facts"
 r = requests.get(cat_url)
 response_data = r.json()
 
