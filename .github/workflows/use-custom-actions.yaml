@@ -1,4 +1,4 @@
-name: 05-3. Use Custom Actions
+name: Use A Custom Action
 
 on:
   pull_request:
