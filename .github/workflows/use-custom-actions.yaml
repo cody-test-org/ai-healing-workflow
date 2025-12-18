@@ -8,7 +8,10 @@ on:
 # Limit the permissions of the GITHUB_TOKEN
 permissions:
   contents: read
+  actions: write
   issues: write
+  pull-requests: read
+  models: read
 
 jobs:
   
