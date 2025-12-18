@@ -28,6 +28,13 @@ jobs:
         echo "Job Name: ${{ github.job }}"
         echo "Repository: ${{ github.repository }}"
         echo "Actor: ${{ github.actor }}"
+        
+    - uses: actions/create-github-app-token@v2
+      id: app-token
+      with:
+        app-id: ${{ vars.CI_BOT_APP_ID }}
+        private-key: ${{ secrets.CI_BOT_PRIVATE_KEY }}
+        owner: cody-test-org
 
     - name: Analyze build failure
       id: analyze
@@ -35,7 +42,8 @@ jobs:
       with:
         prompt-file: '.github/prompts/failed-run-analyze.prompt.yml'
         enable-github-mcp: true
-        token: ${{ secrets.GITHUB_TOKEN }}
+        #token: ${{ secrets.GITHUB_TOKEN }}
+        token: ${{ steps.app-token.outputs.token }}
         github-mcp-token: ${{ secrets.AUTO_REMEDIATION_PAT }}
         github-mcp-toolsets: 'repos,issues,pull_requests,actions,code_security,get_job_logs,context,users'
         max-tokens: 10000
